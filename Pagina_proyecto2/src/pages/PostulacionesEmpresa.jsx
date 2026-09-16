@@ -39,6 +39,9 @@ function PostulacionesEmpresa() {
   const [error, setError] = useState('')
   const [descargando, setDescargando] = useState(false)
   const [generandoReporte, setGenerandoReporte] = useState(false)
+  const [desde, setDesde] = useState('')
+  const [hasta, setHasta] = useState('')
+  const [estadoFiltro, setEstadoFiltro] = useState('')
 
   useEffect(() => {
     const cargar = async () => {
@@ -77,6 +80,36 @@ function PostulacionesEmpresa() {
     }
   }
 
+  const enRangoFechas = (fecha) => {
+    const fechaValida = new Date(fecha)
+    if (Number.isNaN(fechaValida.getTime())) return false
+    if (desde && fechaValida < new Date(`${desde}T00:00:00`)) return false
+    if (hasta && fechaValida > new Date(`${hasta}T23:59:59`)) return false
+    return true
+  }
+
+  const filtradas = postulaciones.filter(
+    (p) =>
+      enRangoFechas(p.fechaPostulacion) &&
+      (!estadoFiltro || p.estadoPostulacion === estadoFiltro),
+  )
+
+  const marcasDeFecha = postulaciones
+    .map((p) => new Date(p.fechaPostulacion))
+    .filter((d) => !Number.isNaN(d.getTime()))
+  const minFecha = marcasDeFecha.length
+    ? new Date(Math.min(...marcasDeFecha.map((d) => d.getTime())))
+    : null
+  const maxFecha = marcasDeFecha.length
+    ? new Date(Math.max(...marcasDeFecha.map((d) => d.getTime())))
+    : null
+  const aCadena = (d) =>
+    d
+      ? `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(
+          d.getDate(),
+        ).padStart(2, '0')}`
+      : ''
+
   const descargarReporte = async () => {
     setGenerandoReporte(true)
     setError('')
@@ -87,6 +120,9 @@ function PostulacionesEmpresa() {
       generarReportePostulaciones({
         ofertas,
         postulaciones: postulacionesEmpresa,
+        desde,
+        hasta,
+        estado: estadoFiltro,
       })
     } catch (err) {
       setError(mensajeError(err))
@@ -99,14 +135,73 @@ function PostulacionesEmpresa() {
     <div className="contenedor">
       <div className="reporte-cabecera">
         <h1>Postulaciones recibidas</h1>
-        <button
-          type="button"
-          className="btn btn-primary"
-          onClick={descargarReporte}
-          disabled={generandoReporte}
-        >
-          {generandoReporte ? 'Generando...' : 'Descargar reporte PDF'}
-        </button>
+        <div className="reporte-acciones">
+          <button
+            type="button"
+            className="btn btn-primary"
+            onClick={descargarReporte}
+            disabled={generandoReporte}
+          >
+            {generandoReporte ? 'Generando...' : 'Descargar reporte PDF'}
+          </button>
+        </div>
+      </div>
+
+      {(minFecha || maxFecha) && (
+        <p className="filtro-ayuda">
+          Fechas disponibles:{' '}
+          <strong>
+            {minFecha ? minFecha.toLocaleDateString('es-CO') : '?'} al{' '}
+            {maxFecha ? maxFecha.toLocaleDateString('es-CO') : '?'}
+          </strong>
+        </p>
+      )}
+
+      <div className="filtros-barra">
+        <label className="filtro">
+          Estado
+          <select value={estadoFiltro} onChange={(e) => setEstadoFiltro(e.target.value)}>
+            <option value="">Todos</option>
+            {ESTADOS_POSTULACION.map((estado) => (
+              <option key={estado} value={estado}>
+                {estado}
+              </option>
+            ))}
+          </select>
+        </label>
+        <label className="filtro">
+          Desde
+          <input
+            type="date"
+            value={desde}
+            min={aCadena(minFecha)}
+            max={aCadena(maxFecha)}
+            onChange={(e) => setDesde(e.target.value)}
+          />
+        </label>
+        <label className="filtro">
+          Hasta
+          <input
+            type="date"
+            value={hasta}
+            min={aCadena(minFecha)}
+            max={aCadena(maxFecha)}
+            onChange={(e) => setHasta(e.target.value)}
+          />
+        </label>
+        {(desde || hasta || estadoFiltro) && (
+          <button
+            type="button"
+            className="btn"
+            onClick={() => {
+              setDesde('')
+              setHasta('')
+              setEstadoFiltro('')
+            }}
+          >
+            Limpiar
+          </button>
+        )}
       </div>
 
       {error && <p className="error">{error}</p>}
@@ -125,7 +220,7 @@ function PostulacionesEmpresa() {
             </tr>
           </thead>
           <tbody>
-            {postulaciones.map((p) => (
+            {filtradas.map((p) => (
               <tr key={p.idPostulacion}>
                 <td>{p.nombreAspirante}</td>
                 <td>{p.numDoc}</td>
@@ -156,9 +251,13 @@ function PostulacionesEmpresa() {
                 </td>
               </tr>
             ))}
-            {!cargando && postulaciones.length === 0 && (
+            {!cargando && filtradas.length === 0 && (
               <tr>
-                <td colSpan="6">Aun no recibes postulaciones.</td>
+                <td colSpan="6">
+                  {postulaciones.length === 0
+                    ? 'Aun no recibes postulaciones.'
+                    : 'No hay postulaciones con los filtros seleccionados.'}
+                </td>
               </tr>
             )}
           </tbody>

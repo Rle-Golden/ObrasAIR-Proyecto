@@ -221,6 +221,53 @@ body {
   margin: 0;
 }
 
+.reporte-acciones {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.filtros-barra {
+  display: flex;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 12px 14px;
+  margin-bottom: 18px;
+  background: var(--fondo-suave, #f6f8fb);
+  border: 1px solid var(--borde);
+  border-radius: 10px;
+}
+
+.filtro {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--gris);
+}
+
+.filtro input,
+.filtro select {
+  padding: 8px 10px;
+  border: 1px solid var(--borde);
+  border-radius: 8px;
+  background: #fff;
+  font-size: 0.9rem;
+}
+
+.filtro-ayuda {
+  margin: 0 0 10px;
+  font-size: 0.78rem;
+  color: var(--gris-clarito, #9aa6b4);
+}
+
+.filtro-ayuda strong {
+  color: var(--gris);
+}
+
 .campo-busqueda {
   display: flex;
   flex-direction: column;

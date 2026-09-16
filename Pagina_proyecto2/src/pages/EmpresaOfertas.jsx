@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { useAuth } from '../context/AuthContext'
 import Modal from '../components/Modal'
+import CiudadSelect from '../components/CiudadSelect'
 import * as ofertaService from '../services/ofertaService'
 import { VACANTES_CONSTRUCCION, TIPOS_CONTRATO, nombreTipoContrato, formatoMoneda } from '../lib/constantes'
 import { mensajeError, validarNoNegativos } from '../lib/errores'
@@ -185,11 +186,10 @@ function EmpresaOfertas() {
           </label>
           <label>
 <span>Ciudad <span className="requerido">*</span></span>
-            <input
-              type="text"
-              value={form.ciudadOferta}
-              onChange={(e) => setForm({ ...form, ciudadOferta: e.target.value })}
-              required
+            <CiudadSelect
+              valor={form.ciudadOferta}
+              requerido
+              cambio={(e) => setForm({ ...form, ciudadOferta: e.target.value })}
             />
           </label>
         </div>

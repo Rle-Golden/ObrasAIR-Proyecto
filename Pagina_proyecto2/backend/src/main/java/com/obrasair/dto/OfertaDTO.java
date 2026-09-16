@@ -16,7 +16,8 @@ public record OfertaDTO(
         String ciudadOferta,
         Integer intHoraria,
         String descripOferta,
-        BigDecimal salarioOferta
+        BigDecimal salarioOferta,
+        String fechaOferta
 ) {
 
     public static OfertaDTO fromEntity(OfertaLaboral oferta) {
@@ -32,7 +33,10 @@ public record OfertaDTO(
                 oferta.getCiudadOferta(),
                 oferta.getTiempoHoras(),
                 oferta.getDescripcionOferta(),
-                oferta.getSalarioOferta() != null ? BigDecimal.valueOf(oferta.getSalarioOferta()) : null
+                oferta.getSalarioOferta() != null ? BigDecimal.valueOf(oferta.getSalarioOferta()) : null,
+                oferta.getFechaOfertaCreacion() != null
+                        ? oferta.getFechaOfertaCreacion().toLocalDate().toString()
+                        : null
         );
     }
 }

@@ -5,6 +5,7 @@ import { TIPOS_DOCUMENTO, unirCiudadDireccion } from '../lib/constantes'
 import { mensajeError, validarNoNegativos, validarContrasena, fuerzaContrasena } from '../lib/errores'
 import CampoContrasena from '../components/CampoContrasena'
 import CampoIcono from '../components/CampoIcono'
+import CiudadSelect from '../components/CiudadSelect'
 
 const etiquetaRol = {
   aspirante: 'Aspirante',
@@ -512,10 +513,9 @@ function AdminDashboard() {
                 </label>
                 <label>
                   Ciudad
-                  <input
-                    type="text"
-                    value={empresa.ciudadEmpresa ?? ''}
-                    onChange={(e) => setEmpresa({ ...empresa, ciudadEmpresa: e.target.value })}
+                  <CiudadSelect
+                    valor={empresa.ciudadEmpresa ?? ''}
+                    cambio={(e) => setEmpresa({ ...empresa, ciudadEmpresa: e.target.value })}
                   />
                 </label>
               </div>

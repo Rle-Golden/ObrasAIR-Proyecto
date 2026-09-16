@@ -5,6 +5,7 @@ import * as perfilService from '../services/perfilService'
 import * as adminService from '../services/adminService'
 import { unirCiudadDireccion } from '../lib/constantes'
 import { mensajeError, validarNoNegativos } from '../lib/errores'
+import CiudadSelect from '../components/CiudadSelect'
 
 function Perfil() {
   const { user } = useAuth()
@@ -425,10 +426,9 @@ function Perfil() {
                 </label>
                 <label>
                   Ciudad
-                  <input
-                    type="text"
-                    value={empresa.ciudadEmpresa ?? ''}
-                    onChange={(e) => setEmpresa({ ...empresa, ciudadEmpresa: e.target.value })}
+                  <CiudadSelect
+                    valor={empresa.ciudadEmpresa ?? ''}
+                    cambio={(e) => setEmpresa({ ...empresa, ciudadEmpresa: e.target.value })}
                   />
                 </label>
               </div>

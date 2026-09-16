@@ -5,6 +5,7 @@ import { TIPOS_DOCUMENTO, unirCiudadDireccion } from '../lib/constantes'
 import { mensajeError, validarNoNegativos, validarContrasena, fuerzaContrasena } from '../lib/errores'
 import CampoContrasena from '../components/CampoContrasena'
 import CampoIcono from '../components/CampoIcono'
+import CiudadSelect from '../components/CiudadSelect'
 
 const formVacio = {
   usuario: '',
@@ -424,11 +425,10 @@ function Registro() {
               <div className="fila">
                 <label>
 <span>Ciudad <span className="requerido">*</span></span>
-                  <input
-                    type="text"
-                    value={empresa.ciudadEmpresa}
-                    onChange={(e) => setEmpresa({ ...empresa, ciudadEmpresa: e.target.value })}
-                    required
+                  <CiudadSelect
+                    valor={empresa.ciudadEmpresa}
+                    requerido
+                    cambio={(e) => setEmpresa({ ...empresa, ciudadEmpresa: e.target.value })}
                   />
                 </label>
                 <label>
